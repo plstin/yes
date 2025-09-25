@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title></title>
+  <title>Offers</title>
   <style>
     body {
       font-family: Arial, sans-serif;
@@ -15,28 +15,6 @@
       padding: 20px;
       max-width: 1000px;
       margin: auto;
-    }
-    #flagContainer {
-      text-align: center;
-      margin-bottom: 10px;
-    }
-    #flagContainer img {
-      width: 60px;
-      height: auto;
-      border-radius: 5px;
-    }
-    #infoBox {
-      background-color: #fff9e6;
-      padding: 15px 20px;
-      border-radius: 8px;
-      margin-bottom: 10px;
-      font-size: 14px;
-      line-height: 1.6;
-    }
-    #reminderLine {
-      font-size: 13px;
-      color: #333;
-      margin-bottom: 20px;
     }
     .offer-grid {
       display: grid;
@@ -85,88 +63,22 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    @media (max-width: 1000px) {
-      .offer-grid { grid-template-columns: repeat(3, 1fr); }
-    }
-    @media (max-width: 700px) {
-      .offer-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (max-width: 400px) {
-      .offer-grid { grid-template-columns: 1fr; }
-      .offer-card { flex-direction: column; align-items: flex-start; }
-      .offer-card img { width: 100%; margin-left: 0; margin-bottom: 10px; }
-      .offer-text { width: 100%; }
+    @media (max-width: 1000px) { .offer-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 700px)  { .offer-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 400px)  { 
+      .offer-grid { grid-template-columns: 1fr; } 
+      .offer-card { flex-direction: column; align-items: flex-start; } 
+      .offer-card img { width: 100%; margin-left: 0; margin-bottom: 10px; } 
+      .offer-text { width: 100%; } 
     }
   </style>
 </head>
 <body>
   <main>
-    <!-- Flag -->
-    <div id="flagContainer">
-      <img id="flag" src="https://upload.wikimedia.org/wikipedia/commons/0/00/Flag_of_Palestine.svg" alt="علم فلسطين">
-    </div>
-
-    <!-- InfoBox -->
-    <div id="infoBox"></div>
-
-    <!-- Reminder Line -->
-    <div id="reminderLine"></div>
-
-    <!-- Offers -->
     <div id="offers-container" class="offer-grid"></div>
   </main>
 
   <script>
-    const texts = {
-      info_ar: "السلام عليكم، إسمي يوسف من فلسطين و حلمي هو أن أصبح مطورا ناجحا، لأكون مصدر فخر لوطني، فلهذا يجب علي الحصول على كمبيوتر، و يمكنكم مساعدتي عن طريق التسجيل بالمجان في المواقع أسفله، فهي تكافئني مقابل الترويج لها، الأمر لا يتطلب أكثر من دقيقة لكل موقع، كلما تسجلتم في مواقع أكثر كلما إقتربت من تحقيق حلمي، و أرجو منكم الدعاء لوالدي بالمغفرة.",
-      info_en: "Hello, my name is Yousef from Palestine. My dream is to become a successful developer and make my country proud. To achieve this, I need a computer. You can support me by siging up for free on the websites below. Each sign up helps me get closer to my dream. I also kindly ask you to pray for my parents.",
-      reminder_ar: "حتى بعد إنتهاءكم من جميع التسجيلات أو لم تجدوا أي مواقع، يمكنكم العودة لاحقا لأنني سأضيف مواقع جديدة بإستمرار",
-      reminder_en: "Even after you finish all singups or there aren't any websites, you can come back later because I will keep adding new websites."
-    };
-
-    const arabicCountries = [
-      "AE","SA","EG","MA","DZ","LY","TN","YE","SD","SY","IQ","JO","KW","BH","QA","OM","PS","MR","SO","LB","KM"
-    ];
-
-    let isArabic = false;
-
-    function cleanOgadsTitle(title) { return title.split("-")[0].trim(); }
-    const arabicReplacements = ["خدمة رفع الملفات","تخزين الملفات على الإنترنت","مركز رفع الملفات","تحميل سريع للملفات","رفع الملفات مجانًا"];
-    function replaceIfContainsContent(title) {
-      if (title.includes("محتوى") || title.includes("المحتوى") || title.includes("محتواك") || title.includes("هنا")) {
-        return arabicReplacements[Math.floor(Math.random() * arabicReplacements.length)];
-      }
-      return title;
-    }
-
-    async function detectCountryAndSetText() {
-      try {
-        const res = await fetch("https://ipwho.is/");
-        const data = await res.json();
-        const countryCode = data.country_code;
-        isArabic = arabicCountries.includes(countryCode);
-        if (isArabic) {
-          const meta = document.createElement("meta");
-          meta.name = "google";
-          meta.content = "notranslate";
-          document.head.appendChild(meta);
-        }
-        document.body.style.direction = isArabic ? "rtl" : "ltr";
-        document.body.style.textAlign = isArabic ? "right" : "left";
-        document.getElementById("infoBox").style.borderRight = isArabic ? "5px solid #ff9900" : "none";
-        document.getElementById("infoBox").style.borderLeft = isArabic ? "none" : "5px solid #ff9900";
-        document.getElementById("infoBox").innerText = isArabic ? texts.info_ar : texts.info_en;
-        document.getElementById("reminderLine").innerText = isArabic ? texts.reminder_ar : texts.reminder_en;
-      } catch (err) {
-        console.error("Country detection failed, defaulting to English:", err);
-        document.body.style.direction = "ltr";
-        document.body.style.textAlign = "left";
-        document.getElementById("infoBox").style.borderLeft = "5px solid #ff9900";
-        document.getElementById("infoBox").innerText = texts.info_en;
-        document.getElementById("reminderLine").innerText = texts.reminder_en;
-      }
-    }
-
     const container = document.getElementById("offers-container");
     let allOffers = [];
 
@@ -188,26 +100,7 @@
     function renderOffers() {
       container.innerHTML = "";
       allOffers.sort((a,b) => parseFloat(b.dataset.payout) - parseFloat(a.dataset.payout));
-      if (isArabic) allOffers.reverse();
       allOffers.forEach(card => container.appendChild(card));
-    }
-
-    function loadCpagripOffers() {
-      const url = "https://www.cpagrip.com/common/offer_feed_json.php?user_id=2439739&pubkey=23311a81282b777eab88a6d19f0d9493&tracking_id=";
-      fetch(url)
-        .then(res => res.json())
-        .then(data => {
-          const offers = data.offers || data;
-          if (offers && offers.length) {
-            offers.filter(o => o.category !== "Email/Zip Submit")
-                  .filter(o => o.offer_id !== "69381")
-                  .forEach(o => {
-                    const finalTitle = replaceIfContainsContent(o.title || "No title");
-                    addOfferCard(o.offerphoto || "", finalTitle, o.offerlink, o.default_payout, o.description || "");
-                  });
-            renderOffers();
-          }
-        }).catch(err => console.error("CPA Grip error:", err));
     }
 
     async function loadOgadsOffers() {
@@ -229,7 +122,7 @@
           offers.filter(o => !/email submit|survey/i.test(o.name||"") && !blockedOgadsIds.includes(String(o.offer_id)))
                 .forEach(o => {
                   const img = o.icon_url || o.picture || "";
-                  const title = replaceIfContainsContent(cleanOgadsTitle(o.name||o.name_short||"No title"));
+                  const title = (o.name || o.name_short || "No title").split("-")[0].trim();
                   const url = o.click_url || o.link || o.offer_url || o.url;
                   addOfferCard(img, title, url, o.payout || 0, o.adcopy || "");
                 });
@@ -240,14 +133,9 @@
       }
     }
 
-    async function init() {
-      await detectCountryAndSetText();
-      loadCpagripOffers();
-      loadOgadsOffers();
-    }
-
-    init();
+    loadOgadsOffers();
   </script>
 </body>
 </html>
+
 
